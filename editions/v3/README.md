@@ -1,10 +1,10 @@
-# Treća radna inačica
+# Statistika 101 — V3
 
 [Otvori treći PDF](../../pdf/Statistika-v3.pdf) ·
 [Otvori sačuvani drugi PDF](../../pdf/Statistika-v2.pdf) ·
 [15 nasumičnih primjera prije i poslije](examples.md)
 
-Treća inačica od 30. studenoga 2026. donosi jednu blagu stilsku doradu druge
+V3 od 30. studenoga 2026. donosi jednu blagu stilsku doradu druge
 inačice. U 279 mjesta povezane su rečenice koje razvijaju istu misao,
 razrađeni su odnosi među njihovim dijelovima ili su prijelazi učinjeni
 tečnijima. Pročitani su predgovor, svih 18 poglavlja i svih sedam dodataka.
@@ -19,11 +19,11 @@ kao izbor mogućnosti, bez obveze da se svaki izraz upotrijebi. Ostala
 pravila iz `STYLE.md` ostaju na snazi, uključujući izbjegavanje praznih
 prijelaznih formula.
 
-Sadržaj, primjeri, brojke, izračuni, formule, definicije, zadaci, citati,
-tablice, programski kod i redoslijed izlaganja sačuvani su iz V2.
+Primjeri, izračuni, formule, definicije, zadaci, empirijske tvrdnje i redoslijed
+izlaganja sačuvani su iz V2. Računski kod poglavlja ostaje nepromijenjen.
 [Zapis svih dorada](changes.json) sadrži točan tekst prije i poslije te
-kratko obrazloženje svake promjene. Provjera ponovnom primjenom tih
-dorada rekonstruira konačne izvore, čime otkriva svaku nezabilježenu
+kratko obrazloženje svake promjene. Provjera ponovnom primjenom tih dorada
+i završnih izmjena rekonstruira konačne izvore, čime otkriva svaku nezabilježenu
 promjenu. Petnaest primjera odabrano je nasumično, po jedan iz 15 nasumično
 odabranih poglavlja, sa sjemenom `20261130`.
 
@@ -52,6 +52,8 @@ Njegova se podudarnost provjerava naredbom:
 
 ```powershell
 python scripts/check-edition-v3.py --pdf
+python scripts/check-edition-v3-publication.py
+python scripts/check-edition-v3-fixtures.py
 ```
 
 Nova izgradnja može imati drugi binarni sažetak zbog vremena izrade i
@@ -60,6 +62,22 @@ zapis provjera. Urednička provjera ove inačice obuhvaća čitanje svih
 izmijenjenih odlomaka, stilski linter te neovisne provjere glasa za
 predgovor, poglavlja 1–9 i dodatke te slijeda izlaganja za poglavlja 10–18.
 
-Ovo je autorski zatražena zasebna stilska inačica. Status sveobuhvatne
-recenzije, poglavlja i upravljački registri ostaju nepromijenjeni.
-Objava dodaje V3 uz V2 u repozitoriju; ne mijenja tekst mrežne knjige.
+## Završno uređivanje čitateljske inačice
+
+Na zahtjev autora od 30. studenoga 2026. kolofon sadrži naslov, autore,
+adresu knjige, oznaku inačice i datum. Uklonjene su napomene o radnom nacrtu,
+interna povijest dorada i produkcijske ograde. U pratećim izvorima uklonjeni
+su interni statusi i neodabrani podatkovni kandidati. Nastavni primjer
+pravila za rad s asistentom jasno je označen kao primjer za prilagodbu.
+
+[Zapis završnih izmjena](publication-cleanup.json) sadrži točan tekst svake
+zamjene, a provjera ga primjenjuje nakon izvornoga zapisa stilskih dorada.
+Izvorni podaci, statističke ograde, atribucije i uvjeti uporabe ostaju sačuvani.
+Interni zapisi recenzijskog programa ostaju zasebna evidencija.
+
+Ova dopuna obnavlja PDF V3 i njegove popratne izvore. Ne mijenja prethodne
+PDF-ove i ne pokreće objavu mrežne knjige.
+
+Mapa `web/` sadrži uređene stranice Resursi, Ispravci i Podaci za V3, a
+`data/jamovi-postavke.json` čitateljske postavke za Dodatak B. Izgradnja ih
+primjenjuje u izoliranoj mapi bez prepisivanja izvora prethodne mrežne inačice.

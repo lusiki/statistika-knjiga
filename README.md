@@ -5,20 +5,19 @@ razumjeti istraživanje, a ne postati analitičari.
 
 ### 📖 &nbsp;Radna mrežna inačica → **<https://lusiki.github.io/statistika-knjiga/>**
 
-## Tri radne inačice teksta
+## Inačice knjige
 
 | Inačica | PDF | Opis |
 |---------|-----|------|
 | **Prva inačica — sačuvani tekst** | [Otvori prvi PDF](https://github.com/lusiki/statistika-knjiga/blob/e240baee664772257895ccd388672d65e25c3911/pdf/Statistika.pdf) | Poveznica je vezana uz nepromjenjivu Git snimku. |
 | **Druga inačica — 19. studenoga 2026.** | [Otvori drugi PDF](pdf/Statistika-v2.pdf) | Povezaniji odlomci i rečenice; opisna oznaka korpusa digitalnih medija. Podaci, računi i brojčani sadržaj tablica ostaju isti. |
-| **Treća inačica — 30. studenoga 2026.** | [Otvori treći PDF](pdf/Statistika-v3.pdf) | Blaga stilska dorada druge inačice, s povezanijim rečenicama i raznovrsnijim prijelazima. Sadržaj, podaci i računi ostaju isti. |
+| **V3 — 30. studenoga 2026.** | [Otvori PDF V3](pdf/Statistika-v3.pdf) | Uređena čitateljska inačica s dovršenim kolofonom i očišćenim popratnim tekstovima. |
 
 Druga i treća inačica imaju zasebne izvore i zapise provjera
 ([V2](editions/v2/README.md), [V3](editions/v3/README.md)). Za V3 dostupno je i
 [15 nasumično odabranih usporedbi prije i poslije](editions/v3/examples.md).
-Prvi i drugi PDF te njihovi izvori nisu prepisani. Sve su inačice radni nacrti;
-stilske revizije ne označuju završetak stručne recenzije. Mrežna knjiga
-na gornjoj poveznici zadržava prethodnu inačicu.
+Prvi i drugi PDF te njihovi izvori nisu prepisani. Mrežna knjiga
+na gornjoj poveznici zadržava prethodnu inačicu. V3 se preuzima zasebno.
 
 [![Render and deploy](https://github.com/lusiki/statistika-knjiga/actions/workflows/publish.yml/badge.svg)](https://github.com/lusiki/statistika-knjiga/actions/workflows/publish.yml)
 

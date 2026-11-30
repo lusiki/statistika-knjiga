@@ -6,7 +6,7 @@ title: "Put bez koda"
 #| include: false
 #| cache: false
 b_route <- jsonlite::fromJSON(
-  "config/appendix-b-jamovi-route.json",
+  "data/jamovi-postavke.json",
   simplifyVector = FALSE
 )
 
@@ -60,7 +60,7 @@ route_rows <- lapply(b_route$routes, function(route) {
 route_table <- do.call(rbind, route_rows)
 ```
 
-Ovaj dodatak pokazuje kako dio analiza iz Dodatka A ponoviti kroz izbornike programa jamovi. Koristimo iste datoteke i varijable te odgovaramo na ista pitanja, a dobivene rezultate uspoređujemo s vrijednostima iz Dodatka A. Upute su pripremljene za jamovi 2.7.30.0 i ugrađeni modul jmv 2.7.7. Inačice su provjerene 25. kolovoza 2026. u [službenom izdanju programa](https://github.com/jamovi/jamovi/releases/tag/v2.7.30) i [zapisu ugrađenoga modula](https://raw.githubusercontent.com/jamovi/jmv/8c07513626f458bf9d855ac3a8271a9de9c312f9/DESCRIPTION). Detaljne postavke, filtri i nezaokružene referentne vrijednosti nalaze se u [verzioniranoj datoteci s uputama za provjeru](../config/appendix-b-jamovi-route.json). Upute su provjerene prema dokumentaciji, ali još nisu ispitane na čistoj instalaciji programa. Dok tu provjeru ne dovrši Luka Šikić, autor i nositelj kolegija, zapis uz svaki postupak zadržava oznaku `documented_pending_clean_install`.
+Ovaj dodatak pokazuje kako dio analiza iz Dodatka A ponoviti kroz izbornike programa jamovi. Koristimo iste datoteke i varijable te odgovaramo na ista pitanja, a dobivene rezultate uspoređujemo s vrijednostima iz Dodatka A. Upute su pripremljene za jamovi 2.7.30.0 i ugrađeni modul jmv 2.7.7. Inačice su provjerene 25. kolovoza 2026. u [službenom izdanju programa](https://github.com/jamovi/jamovi/releases/tag/v2.7.30) i [zapisu ugrađenoga modula](https://raw.githubusercontent.com/jamovi/jmv/8c07513626f458bf9d855ac3a8271a9de9c312f9/DESCRIPTION). Detaljne postavke, filtri i nezaokružene referentne vrijednosti nalaze se u [datoteci s postavkama za jamovi](../data/jamovi-postavke.json).
 
 ## Priprema podataka {#sec-b-priprema}
 
@@ -162,14 +162,3 @@ Ugrađeni `jmv 2.7.7` nema dokumentiran postupak koji bi točno ponovio permutac
 Spremite radnu datoteku kao `.omv`, format koji čuva podatke, postavke i rezultate. Uz nju izvezite samo tablicu koja sadrži vrijednost imenovanu u
 tablici @tbl-b-rute i zapišite identifikator rute. Ne prenosite p-vrijednost ili
 drugi izlaz koji ruta ne imenuje.
-
-Strojnu provjeru paketa pokrenite iz korijena knjige ovom naredbom.
-
-```{.text}
-python scripts/check-appendix-b.py
-```
-
-Provjera u privremenoj mapi ponovno priprema upute iz izvornih datoteka i postupaka Dodatka A, a zatim uspoređuje svih 26 očekivanih vrijednosti, popis varijabli, pitanja, inačice, filtre, poveznice i tiskovnu tablicu. Time
-provjeravamo datoteke i upute uz knjigu. Rad samog programa na
-čistoj instalaciji treba provjeriti zasebno. Za tu je provjeru odgovorna osoba
-navedena u [odjeljku o granici](#sec-b-granica).

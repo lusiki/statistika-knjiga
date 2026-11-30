@@ -50,6 +50,12 @@ def prepare(manifest, existing):
     for folder in ('chapters','dodaci','scripts','tex','assessment'):
         shutil.copytree(EDITION/folder,stage/folder,dirs_exist_ok=True)
     shutil.copy2(EDITION/'references.bib',stage/'references.bib')
+    # Reader-facing companion pages belong to this edition, independently of
+    # the canonical website and its internal review records.
+    for page in (EDITION/'web').glob('*.qmd'):
+        shutil.copy2(page,stage/page.name)
+    if (EDITION/'data').is_dir():
+        shutil.copytree(EDITION/'data',stage/'data',dirs_exist_ok=True)
     subprocess.run(['python',str(stage/'scripts/build-solution-routes.py')],cwd=stage,check=True)
     return stage
 
