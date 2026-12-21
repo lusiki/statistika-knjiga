@@ -12,12 +12,13 @@ razumjeti istraživanje, a ne postati analitičari.
 | **Prva inačica — sačuvani tekst** | [Otvori prvi PDF](https://github.com/lusiki/statistika-knjiga/blob/e240baee664772257895ccd388672d65e25c3911/pdf/Statistika.pdf) | Poveznica je vezana uz nepromjenjivu Git snimku. |
 | **Druga inačica — 19. studenoga 2026.** | [Otvori drugi PDF](pdf/Statistika-v2.pdf) | Povezaniji odlomci i rečenice; opisna oznaka korpusa digitalnih medija. Podaci, računi i brojčani sadržaj tablica ostaju isti. |
 | **V3 — 30. studenoga 2026.** | [Otvori PDF V3](pdf/Statistika-v3.pdf) | Uređena čitateljska inačica s dovršenim kolofonom i očišćenim popratnim tekstovima. |
+| **V4 — ilustrirana inačica** | [Otvori PDF V4](pdf/Statistika-v4.pdf) | Format 17 × 24 cm, korice u boji i crno-bijeli knjižni blok. Ilustrirani uvodi u svih 18 poglavlja, bilješke uz grafove, QR kodovi za 17 pokusa i radni listovi. |
 
 Druga i treća inačica imaju zasebne izvore i zapise provjera
 ([V2](editions/v2/README.md), [V3](editions/v3/README.md)). Za V3 dostupno je i
 [15 nasumično odabranih usporedbi prije i poslije](editions/v3/examples.md).
 Prvi i drugi PDF te njihovi izvori nisu prepisani. Mrežna knjiga
-na gornjoj poveznici zadržava prethodnu inačicu. V3 se preuzima zasebno.
+na gornjoj poveznici zadržava prethodnu inačicu. V3 i V4 preuzimaju se zasebno.
 
 [![Render and deploy](https://github.com/lusiki/statistika-knjiga/actions/workflows/publish.yml/badge.svg)](https://github.com/lusiki/statistika-knjiga/actions/workflows/publish.yml)
 
