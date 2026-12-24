@@ -13,12 +13,14 @@ razumjeti istraživanje, a ne postati analitičari.
 | **Druga inačica — 19. studenoga 2026.** | [Otvori drugi PDF](pdf/Statistika-v2.pdf) | Povezaniji odlomci i rečenice; opisna oznaka korpusa digitalnih medija. Podaci, računi i brojčani sadržaj tablica ostaju isti. |
 | **V3 — 30. studenoga 2026.** | [Otvori PDF V3](pdf/Statistika-v3.pdf) | Uređena čitateljska inačica s dovršenim kolofonom i očišćenim popratnim tekstovima. |
 | **V4 — ilustrirana inačica** | [Otvori PDF V4](pdf/Statistika-v4.pdf) | Format 17 × 24 cm, korice u boji i crno-bijeli knjižni blok. Ilustrirani uvodi u svih 18 poglavlja, bilješke uz grafove, QR kodovi za 17 pokusa i radni listovi. |
+| **V5, inačica za tisak, 24. prosinca 2026.** | [Otvori PDF V5](pdf/Statistika-v5.pdf) | Knjiga i korice u jednoj datoteci formata B5. Novi slog u crnoj i oker boji s tekstom iz V3 i ispravcima iz V4. Za tiskaru su odvojeni [knjiga](pdf/Statistika-v5-tisak-knjiga.pdf) i [korice](pdf/Statistika-v5-tisak-korice.pdf) u formatu 17 × 24 cm. Lektura, ISBN i CIP još nedostaju. |
 
 Druga i treća inačica imaju zasebne izvore i zapise provjera
-([V2](editions/v2/README.md), [V3](editions/v3/README.md)). Za V3 dostupno je i
+([V2](editions/v2/README.md), [V3](editions/v3/README.md)), a izvor za V5 je u
+mapi [editions/v5](editions/v5/README.md). Za V3 dostupno je i
 [15 nasumično odabranih usporedbi prije i poslije](editions/v3/examples.md).
 Prvi i drugi PDF te njihovi izvori nisu prepisani. Mrežna knjiga
-na gornjoj poveznici zadržava prethodnu inačicu. V3 i V4 preuzimaju se zasebno.
+na gornjoj poveznici zadržava prethodnu inačicu. V3, V4 i V5 preuzimaju se zasebno.
 
 [![Render and deploy](https://github.com/lusiki/statistika-knjiga/actions/workflows/publish.yml/badge.svg)](https://github.com/lusiki/statistika-knjiga/actions/workflows/publish.yml)
 

@@ -1,0 +1,332 @@
+diff --git chapters/03-kako-brojke-zavode.qmd chapters/03-kako-brojke-zavode.qmd
+index 27bb59c..249a797 100644
+--- chapters/03-kako-brojke-zavode.qmd
++++ chapters/03-kako-brojke-zavode.qmd
+@@ -442,6 +442,7 @@ ggplot(w03_stanja, aes(y = Stanje)) +
+     labels = function(x) paste0(hr_broj(100 * x, 0), " %"),
+     limits = c(0.42, 0.60)
+   ) +
++  scale_y_discrete(labels = function(x) sub(", ", ",\n", x)) +
+   labs(x = "Udio", y = NULL) +
+   theme_knjiga(base_size = 12, mreza = "x") +
+   theme(legend.position = "bottom", legend.direction = "vertical")
+diff --git chapters/05-vizualizacija.qmd chapters/05-vizualizacija.qmd
+index 303c50a..a7288b6 100644
+--- chapters/05-vizualizacija.qmd
++++ chapters/05-vizualizacija.qmd
+@@ -1096,7 +1096,8 @@ opažanja.
+ #| fig-width: 6.6
+ #| fig-height: 5.3
+ #| out-width: "100%"
+-p_anscombe
++# U tisku se tema postavlja ovdje, kako bi natpisi pratili širinu platna.
++if (knitr::is_latex_output()) p_anscombe + theme_knjiga(mreza = "oboje") else p_anscombe
+ ```
+ 
+ :::
+diff --git chapters/06-povezanost.qmd chapters/06-povezanost.qmd
+index 6cc94bc..7bbdd59 100644
+--- chapters/06-povezanost.qmd
++++ chapters/06-povezanost.qmd
+@@ -641,7 +641,7 @@ ggplot(
+     data = filter(s6_eu, status_dob != "bez oznake" | geo == "HR"),
+     aes(label = geo),
+     colour = tok_boja("ink"),
+-    nudge_y = 0.8,
++    nudge_x = 0.9, hjust = 0,
+     size = 3,
+     show.legend = FALSE
+   ) +
+@@ -699,7 +699,7 @@ ggplot(s6_soc, aes(stopa_zaposlenosti_20_64,
+                    rizik_siromastva_ili_iskljucenosti, shape = status)) +
+   geom_point(colour = tok_boja("data-1"), size = 2.8, stroke = 0.8) +
+   geom_text(data = filter(s6_soc, status != "Bez oznake" | geo == "HR"),
+-            aes(label = geo), nudge_y = 0.7, size = 3, show.legend = FALSE) +
++            aes(label = geo), nudge_y = 1.05, size = 3, show.legend = FALSE) +
+   scale_shape_manual(values = c(16, 1, 17, 2), drop = FALSE) +
+   scale_x_continuous(labels = function(x) hr_broj(x, 0)) +
+   scale_y_continuous(labels = function(x) hr_broj(x, 0)) +
+diff --git chapters/08-uzorkovanje.qmd chapters/08-uzorkovanje.qmd
+index c6db84d..baa4399 100644
+--- chapters/08-uzorkovanje.qmd
++++ chapters/08-uzorkovanje.qmd
+@@ -290,13 +290,10 @@ s8_usporedba <- bind_rows(
+     )
+   )
+ 
+-ggplot(s8_usporedba, aes(vrijednost)) +
+-  geom_histogram(bins = 46, fill = tok_boja("data-4")) +
+-  geom_vline(
+-    xintercept = s8$mu,
+-    linetype = "dashed",
+-    colour = tok_boja("ink-mute")
+-  ) +
++ggplot(s8_usporedba, aes(vrijednost, fill = panel)) +
++  geom_histogram(bins = 46, show.legend = FALSE) +
++  scale_fill_manual(values = c(tok_boja("data-4"), boja_isticanja)) +
++  geom_os(s8$mu) +
+   facet_wrap(~ panel, ncol = 1, scales = "free_y") +
+   scale_x_continuous(labels = hr_broj) +
+   labs(x = "Povjerenje u medije", y = "Broj") +
+@@ -403,7 +400,7 @@ Uz širinu treba pogledati i oblik distribucije uzorkovanja. Spremnost na plaća
+ #| label: fig-clt-platiti
+ #| fig-cap: "Izrazito asimetrična populacijska varijabla i raspodjele njezinih uzoračkih sredina pri četiri veličine uzorka. Svaki panel ima vlastitu os. Izrada autora. Podaci i postupak opisani su u tekstu."
+ #| fig-alt: "Prvi panel prikazuje raspodjelu s velikim stupcem na nuli i dugim repom udesno. Sljedeća četiri panela prikazuju raspodjele uzoračkih sredina, koje s porastom veličine uzorka postaju sve simetričnije i sve uže, a posljednja je gotovo zvonasta."
+-#| fig-height: 6.2
++#| fig-height: 5.0
+ 
+ s8_clt_okvir <- bind_rows(
+   tibble(panel = "Populacija", vrijednost = s8_platiti),
+@@ -422,13 +419,10 @@ s8_clt_okvir <- bind_rows(
+     )
+   )
+ 
+-ggplot(s8_clt_okvir, aes(vrijednost)) +
+-  geom_histogram(bins = 44, fill = tok_boja("data-4")) +
+-  geom_vline(
+-    xintercept = s8$platiti_sredina,
+-    linetype = "dashed",
+-    colour = tok_boja("ink-mute")
+-  ) +
++ggplot(s8_clt_okvir, aes(vrijednost, fill = panel == "Populacija")) +
++  geom_histogram(bins = 44, show.legend = FALSE) +
++  scale_fill_manual(values = c(boja_isticanja, tok_boja("data-4"))) +
++  geom_os(s8$platiti_sredina) +
+   facet_wrap(~ panel, ncol = 1, scales = "free") +
+   scale_x_continuous(labels = hr_broj) +
+   labs(x = "Spremnost na plaćanje (eura mjesečno)", y = "Broj") +
+@@ -693,7 +687,7 @@ w08_binovi = {
+ #| fig-cap: "Desno asimetrična simulirana populacija i raspodjele sredina pri dvjema veličinama uzorka. Veći uzorak daje pravilniju i užu raspodjelu sredina. Izrada autora. Podaci i postupak opisani su u tekstu."
+ #| fig-alt: "Tri okomito poredana histograma prikazuju asimetričnu populaciju, širu raspodjelu sredina uzoraka veličine pet i užu raspodjelu sredina uzoraka veličine četrdeset."
+ #| fig-width: 6.6
+-#| fig-height: 7.4
++#| fig-height: 6.0
+ set.seed(808)
+ 
+ w08_populacija_r <- rbeta(5000, shape1 = 1, shape2 = 5)
+@@ -728,16 +722,10 @@ w08_tisak <- bind_rows(
+     )
+   )
+ 
+-ggplot(w08_tisak, aes(vrijednost)) +
+-  geom_histogram(
+-    bins = 45,
+-    fill = tok_boja("data-4")
+-  ) +
+-  geom_vline(
+-    xintercept = mean(w08_populacija_r),
+-    linetype = "dashed",
+-    colour = tok_boja("ink-mute")
+-  ) +
++ggplot(w08_tisak, aes(vrijednost, fill = panel == "Populacijska opažanja")) +
++  geom_histogram(bins = 45, show.legend = FALSE) +
++  scale_fill_manual(values = c(boja_isticanja, tok_boja("data-4"))) +
++  geom_os(mean(w08_populacija_r)) +
+   facet_wrap(~ panel, ncol = 1, scales = "free_y") +
+   scale_x_continuous(labels = hr_broj) +
+   labs(x = "Vrijednost", y = "Broj") +
+diff --git chapters/09-procjena.qmd chapters/09-procjena.qmd
+index c0eb610..ccb7fb9 100644
+--- chapters/09-procjena.qmd
++++ chapters/09-procjena.qmd
+@@ -485,7 +485,7 @@ w09_intervali = {
+ #| fig-cap: "Pedeset intervala iz ponovljenih simuliranih uzoraka i fiksna populacijska sredina. Križići označuju intervale koji promašuju cilj. Izrada autora. Podaci i postupak opisani su u tekstu."
+ #| fig-alt: "Pedeset vodoravnih intervala većinom presijeca okomitu crtu na nuli, a intervali koji je ne presijecaju označeni su križićem."
+ #| fig-width: 6.6
+-#| fig-height: 6.8
++#| fig-height: 5.6
+ # Slika je postavka A iz iste pohranjene matrice kao tablica i rješenje.
+ w09_tisak <- tibble(
+   red = seq_len(nrow(s9_crte)),
+@@ -510,20 +510,15 @@ ggplot(
+   w09_tisak,
+   aes(y = red, colour = ishod, shape = ishod)
+ ) +
+-  geom_vline(
+-    xintercept = 0,
+-    colour = tok_boja("ink"),
+-    linewidth = 0.5
+-  ) +
+-  geom_segment(
+-    aes(x = donja, xend = gornja, yend = red),
+-    linewidth = 0.65
+-  ) +
+-  geom_point(aes(x = procjena), size = 1.8) +
++  geom_vline(xintercept = 0, linewidth = 0.55) +
++  geom_segment(aes(x = donja, xend = gornja, yend = red, linewidth = ishod)) +
++  geom_point(aes(x = procjena, size = ishod), stroke = 1.1) +
++  scale_linewidth_manual(values = c(0.28, 1.7)) +
++  scale_size_manual(values = c(1, 3)) +
+   skala_naglasak(
+     "Promašuje",
+     razine = levels(w09_tisak$ishod),
+-    tip = "colour"
++    ostalo = "#000000", tip = "colour"
+   ) +
+   scale_shape_manual(values = c(16, 4)) +
+   scale_y_reverse(breaks = NULL) +
+diff --git chapters/11-velicina-ucinka-i-snaga.qmd chapters/11-velicina-ucinka-i-snaga.qmd
+index 5fa0b01..3f7cd69 100644
+--- chapters/11-velicina-ucinka-i-snaga.qmd
++++ chapters/11-velicina-ucinka-i-snaga.qmd
+@@ -683,7 +683,7 @@ w11_snaga <- tidyr::crossing(
+ ggplot(w11_snaga, aes(n, snaga, colour = ucinak, linetype = ucinak)) +
+   geom_hline(yintercept = 0.8, colour = sivo[[4]], linetype = "dashed") +
+   geom_line(linewidth = 0.75) +
+-  scale_color_sivo(name = "Standardizirana razlika") +
++  scale_color_manual(values = rep("#000000", 3), name = "Standardizirana razlika") +
+   scale_linetype_manual(
+     name = "Standardizirana razlika",
+     values = c("solid", "22", "42")
+diff --git chapters/12-kriza-i-obnova.qmd chapters/12-kriza-i-obnova.qmd
+index d2562cc..175e2a7 100644
+--- chapters/12-kriza-i-obnova.qmd
++++ chapters/12-kriza-i-obnova.qmd
+@@ -509,7 +509,7 @@ ggplot(w12_cdf, aes(prag, udio, colour = putovi, linetype = putovi)) +
+     size = 3.2
+   ) +
+   geom_line(linewidth = 0.75) +
+-  scale_color_sivo(name = "Analitički putovi") +
++  scale_color_manual(values = rep("#000000", 3), name = "Analitički putovi") +
+   scale_linetype_manual(
+     name = "Analitički putovi",
+     values = c("solid", "22", "42")
+diff --git chapters/13-kategoricki-podaci.qmd chapters/13-kategoricki-podaci.qmd
+index 1e81f11..b3ae7f7 100644
+--- chapters/13-kategoricki-podaci.qmd
++++ chapters/13-kategoricki-podaci.qmd
+@@ -262,7 +262,7 @@ pitanje, udjele izvora unutar svake dobne skupine.
+ #| label: fig-profili-izvora
+ #| fig-cap: "Udio pojedinog izvora vijesti unutar svake dobne skupine u simuliranom uzorku od osamsto osoba. Raspodjele izvora razlikuju se među dobnim skupinama. Udjeli se unutar svake skupine zbrajaju do 100 %. Izrada autora."
+ #| fig-alt: "Četiri okomito složena panela, po jedan za svaku dobnu skupinu. U najmlađoj skupini najviši su stupci za društvene mreže i portale, a u najstarijoj za televiziju i tisak. Prijelaz između dva obrasca je postupan."
+-#| fig-height: 5.8
++#| fig-height: 4.6
+ 
+ s13_profili <- as.data.frame(s13_retci) |>
+   rename(dobna_skupina = Var1, izvor = Var2, udio = Freq)
+@@ -561,7 +561,7 @@ ggplot(w13_celije, aes(y = celija)) +
+   scale_x_continuous(limits = c(0, 60), labels = function(x) hr_broj(x, 0)) +
+   labs(x = "Frekvencija", y = NULL) +
+   theme_knjiga(base_size = 12) +
+-  theme(legend.position = "top")
++  theme(legend.position = "top", strip.text = element_text(family = .pismo("mono")))
+ ```
+ :::
+ 
+diff --git chapters/15-vise-grupa.qmd chapters/15-vise-grupa.qmd
+index 74ebb84..152c440 100644
+--- chapters/15-vise-grupa.qmd
++++ chapters/15-vise-grupa.qmd
+@@ -434,7 +434,7 @@ viewof w15_par = Inputs.form({
+ #| label: fig-w15-print
+ #| fig-cap: "Dekompozicija varijance — razmak sredina povećava omjer raspršenosti između i unutar skupina, a veća raspršenost unutar skupina smanjuje ga. Izrada autora. Podaci i postupak opisani su u tekstu."
+ #| fig-alt: "Tri okomito složena prikaza uspoređuju jednake sredine, razdvojene sredine i razdvojene sredine uz veću raspršenost. Točke prikazuju opažanja, a rombovi skupne sredine."
+-#| fig-height: 7.2
++#| fig-height: 5.3
+ #| fig-bg: transparent
+ set.seed(1515)
+ 
+@@ -611,7 +611,7 @@ Raspršenost i preklapanje ostaju vidljivi uz razlike sredina.
+ #| fig-alt: "Kutije i pojedinačni odgovori pet skupina omogućuju usporedbu njihova položaja i raspršenosti."
+ #| fig-height: 3.2
+ ggplot(pet_izvora, aes(izvor_vijesti, povjerenje_medijima)) +
+-  geom_boxplot(outlier.shape = NA, fill = tok_boja("data-1"), width = 0.5) +
++  geom_boxplot(outlier.shape = NA, fill = tok_boja("data-5"), width = 0.5, linewidth = 0.6) +
+   geom_point(position = position_jitter(width = 0.12, seed = 1515),
+     alpha = 0.35, size = 0.8) +
+   scale_x_discrete(labels = function(x) gsub(" ", "\n", x)) +
+diff --git chapters/16-regresija.qmd chapters/16-regresija.qmd
+index a0f453d..8687a68 100644
+--- chapters/16-regresija.qmd
++++ chapters/16-regresija.qmd
+@@ -489,7 +489,7 @@ računska radnja može imati različite posljedice.
+ #| label: fig-prilagodba-putovi
+ #| fig-cap: "Tri uloge treće varijable u uzročnom dijagramu. Prilagodba za zajednički uzrok može zatvoriti neuzročni put, prilagodba za posrednika mijenja cilj s ukupne na izravnu vezu, a prilagodba za kolider može otvoriti novu pristranost. Izrada autora."
+ #| fig-alt: "Tri plohe s usmjerenim strelicama. U prvoj zajednički uzrok vodi i prema izloženosti i prema ishodu. U drugoj izloženost vodi prema posredniku pa prema ishodu. U trećoj izloženost i ishod oba vode prema kolideru."
+-#| fig-height: 6.0
++#| fig-height: 5.3
+ 
+ s16_uloge <- c("Zajednički uzrok", "Posrednik", "Kolider")
+ s16_cvorovi <- tribble(
+@@ -497,14 +497,21 @@ s16_cvorovi <- tribble(
+   "Zajednički uzrok", "z", 1, 2, "Zajednički\nuzrok",
+   "Zajednički uzrok", "x", 0, 0, "Izloženost",
+   "Zajednički uzrok", "y", 2, 0, "Ishod",
+-  "Posrednik", "x", 0, 1, "Izloženost",
++  "Posrednik", "x", 0, 0, "Izloženost",
+   "Posrednik", "m", 1, 2, "Posrednik",
+-  "Posrednik", "y", 2, 1, "Ishod",
++  "Posrednik", "y", 2, 0, "Ishod",
+   "Kolider", "x", 0, 2, "Izloženost",
+   "Kolider", "c", 1, 0, "Kolider",
+   "Kolider", "y", 2, 2, "Ishod"
+ ) |>
+   mutate(uloga = factor(uloga, levels = s16_uloge))
++# Udaljenost od sredine oznake do ruba njezina okvira, u smjeru strelice.
++s16_rub <- function(oznaka, ux, uy) {
++  redci <- strsplit(oznaka, "\n", fixed = TRUE)
++  sirina <- 0.035 + 0.0245 * vapply(redci, \(r) max(nchar(r)), integer(1))
++  visina <- 0.09 + 0.14 * lengths(redci)
++  1 / pmax(abs(ux) / sirina, abs(uy) / visina)
++}
+ s16_bridovi <- tribble(
+   ~uloga, ~od, ~do,
+   "Zajednički uzrok", "z", "x",
+@@ -518,21 +525,25 @@ s16_bridovi <- tribble(
+ ) |>
+   mutate(uloga = factor(uloga, levels = s16_uloge)) |>
+   left_join(
+-    select(s16_cvorovi, uloga, od = cvor, x, y),
++    select(s16_cvorovi, uloga, od = cvor, x, y, oz_od = oznaka),
+     by = c("uloga", "od")
+   ) |>
+   left_join(
+-    select(s16_cvorovi, uloga, do = cvor, xend = x, yend = y),
++    select(s16_cvorovi, uloga, do = cvor, xend = x, yend = y, oz_do = oznaka),
+     by = c("uloga", "do")
+   ) |>
+   mutate(
+     dx = xend - x,
+     dy = yend - y,
+     duljina = sqrt(dx^2 + dy^2),
+-    x = x + 0.23 * dx / duljina,
+-    y = y + 0.23 * dy / duljina,
+-    xend = xend - 0.23 * dx / duljina,
+-    yend = yend - 0.23 * dy / duljina
++    ux = dx / duljina,
++    uy = dy / duljina,
++    pocetak = s16_rub(oz_od, ux, uy),
++    kraj = s16_rub(oz_do, ux, uy),
++    x = x + pocetak * ux,
++    y = y + pocetak * uy,
++    xend = xend - kraj * ux,
++    yend = yend - kraj * uy
+   )
+ 
+ ggplot() +
+diff --git chapters/17-doba-algoritama.qmd chapters/17-doba-algoritama.qmd
+index d9ff483..553d7cb 100644
+--- chapters/17-doba-algoritama.qmd
++++ chapters/17-doba-algoritama.qmd
+@@ -523,7 +523,7 @@ ggplot(prikaz_w17, aes(stopa, metrika, fill = skupina)) +
+     sub("Pozitivna prediktivna vrijednost", "Pozitivna prediktivna\nvrijednost", x)
+   }) +
+   scale_x_continuous(
+-    limits = c(0, 1),
++    limits = c(0, 1), expand = expansion(mult = c(0.03, 0.12)),
+     labels = function(x) paste0(hr_broj(100 * x, 0), " %")
+   ) +
+   labs(x = "Stopa", y = NULL) +
+diff --git chapters/18-vase-prvo-istrazivanje.qmd chapters/18-vase-prvo-istrazivanje.qmd
+index d57fba9..8117df5 100644
+--- chapters/18-vase-prvo-istrazivanje.qmd
++++ chapters/18-vase-prvo-istrazivanje.qmd
+@@ -378,7 +378,7 @@ i Pearsonovu korelaciju. Pravac je procijenjen zasebno u svakom panelu.
+ #| label: fig-projekt-dobne-skupine
+ #| fig-cap: "Odnos vremena i povjerenja unutar dobnih skupina istoga simuliranog uzorka. Izrada autora."
+ #| fig-alt: "Četiri panela imaju iste osi, zasebne pravce te oznake brojnosti i korelacija."
+-#| fig-height: 4.8
++#| fig-height: 4.1
+ oznake18 <- s18_po_skupini |>
+   mutate(panel = paste0(dobna_skupina, "\nn = ", n, " · r = ", hr_broj(veza, 2)))
+ anketa_mreze |> left_join(select(oznake18, dobna_skupina, panel), by = "dobna_skupina") |>

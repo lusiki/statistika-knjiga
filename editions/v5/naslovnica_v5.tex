@@ -1,0 +1,49 @@
+% naslovnica_v5.tex   predlist, naslovna stranica, impresum, kolofon
+\newcommand{\bksitneref}{\fontsize{8.6pt}{11.6pt}\selectfont\setlength{\parskip}{3pt}\raggedright}
+\renewcommand{\maketitle}{%
+  \pagenumbering{roman}\thispagestyle{empty}\bkbezrubatrue
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}, shift={(3,3)}]
+    \node[anchor=base west, inner sep=0pt] at (20,190) {\bkgeom\fontsize{24}{24}\selectfont statistika 101};
+    \node[anchor=base west, inner sep=0pt] at (20,183) {\bkpodkurziv\fontsize{13}{15}\selectfont Luka Šikić, Petra Palić};
+  \end{tikzpicture}\null\clearpage
+  \thispagestyle{empty}\null\clearpage
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}, shift={(3,3)}]
+    \node[anchor=base west, inner sep=0pt] at (19,199) {\bkgeom\fontsize{62}{62}\selectfont statistika};
+    \node[anchor=north west, inner sep=0pt, text width=100mm, align=left] at (20.5,190) {\bkkurziv\fontsize{22}{27}\selectfont uvod u analizu podataka\\ za društvene znanosti};
+    \fill[black] (126,40) ++(-58,0) arc[start angle=180, end angle=0, radius=58] -- cycle;
+    \begin{scope}\clip (0,40) rectangle (173,130);
+    \fill[white] (126,40) ++(-36,0) arc[start angle=180, end angle=0, radius=36] -- cycle;
+    \fill[bkdva] (126,40) ++(-13.4,0) arc[start angle=180, end angle=0, radius=13.4] -- cycle;\end{scope}
+    \draw[black, line width=.8pt] (126,98) -- (126,139); \draw[black, line width=.8pt] (126,53.4) -- (126,76);
+    \fill[\ifbkdvije bkokerboja\else black\fi] (126,150.5) circle[radius=12];
+    \node[inner sep=0pt, text=\ifbkdvije black\else white\fi, font=\bkgeom\bfseries\fontsize{25}{25}\selectfont] at (126,150.5) {101};
+    \fill[black] (20,39.15) rectangle (174,40);
+    \node[anchor=north west, inner sep=0pt] at (20,33) {\sffamily\fontsize{12}{15}\selectfont Luka Šikić};
+    \node[anchor=north west, inner sep=0pt] at (62,33) {\sffamily\fontsize{12}{15}\selectfont Petra Palić};
+    \node[anchor=north west, inner sep=0pt] at (20,23) {\sffamily\fontsize{8.6}{11}\selectfont Hrvatsko katoličko sveučilište};
+  \end{tikzpicture}\null\clearpage
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}, shift={(3,3)}]
+    \node[anchor=south west, inner sep=0pt, text width=112mm] at (38,24) {\sffamily\fontsize{8.8}{12.4}\selectfont\setlength{\parskip}{0pt}\raggedright
+      % tekst i zvanja su iz inačice V4
+      \eyebrow{O IZDANJU}\par\vskip 3pt
+      Knjiga je namijenjena studentima društvenih znanosti. Za čitanje je dovoljno srednjoškolsko znanje matematike. Primjere možete pratiti bez iskustva u programiranju.\par\vskip 12pt
+      \eyebrow{AUTORI}\par\vskip 3pt
+      Doc. dr. sc. Luka Šikić, Sveučilišni odjel za komunikologiju\par
+      Izv. prof. dr. sc. Petra Palić, Sveučilišni odjel za sociologiju\par
+      Hrvatsko katoličko sveučilište\par\vskip 12pt
+      \eyebrow{POPUNITI PRIJE TISKA}\par\vskip 3pt
+      \foreach \x in {Nakladnik, Urednik, Recenzenti, Lektura, ISBN, CIP zapis, Tisak, Naklada, Mjesto i godina} {\hbox to 112mm{\makebox[34mm][l]{\strut\x}\leaders\hbox to 4pt{\hss.\hss}\hfill}}\vskip 12pt
+      \eyebrow{PISMA}\par\vskip 3pt Literata, Jost i JetBrains Mono, sva pod licencom SIL OFL\par};
+  \end{tikzpicture}\null\clearpage
+  \bkbezrubafalse}
+\newcommand{\bkkolofon}{\clearpage\thispagestyle{empty}\null\vfill
+  {\noindent\bkdome{15pt}\par}\vskip 6pt\bkravnalo{9mm}\vskip 9pt
+  {\bkgeom\fontsize{17}{20}\selectfont statistika 101\par}\vskip 3pt
+  {\sffamily\fontsize{8.8}{12.4}\selectfont\raggedright
+   Luka Šikić, Petra Palić\par\vskip 4pt lusiki.github.io/statistika-knjiga\par\vskip 9pt
+   \ifbkglasno U donjem kutu neparnih stranica raste distribucija uzorkovanja. Svaki list dodaje sredinu jednoga novog uzorka od 100 osoba iz skupa populacija medija. Prelistajte knjigu palcem.\par\vskip 4pt
+   Crta na vanjskom rubu dulja je na svakom sljedećem listu. Na zatvorenoj knjizi koja leži na stolu svi rubovi zajedno crtaju normalnu krivulju.\par\fi}\vskip 20mm}
+% Knjižni blok završava punim arkom. Prazni listovi nose samo crtu na rubu i listalicu.
+\newcommand{\bkdoarka}[1]{\clearpage\directlua{bk.doarka(\the\ReadonlyShipoutCounter, #1)}}

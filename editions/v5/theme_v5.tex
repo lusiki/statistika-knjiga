@@ -1,0 +1,443 @@
+% =====================================================================
+%  theme_v5.tex   tiskarski sloj za izdanje 17 x 24 cm (lualatex, scrbook)
+% =====================================================================
+%  Prekidači (postavlja ih izbor.tex prije ove datoteke)
+%     \def\bkglas{1}   1 glasno (motivi, crne razdjelnice, zvono na rubu)
+%                      0 tiho   (V3 doveden do kraja, kazala na rubu)
+%     \def\bkoker{0}   1 druga tinta (oker), 0 samo crna
+%  Pravila za oštar tisak
+%     1. Tekst je uvijek 100 % crne. Hijerarhiju nosi veličina, ne siva.
+%     2. Tanke crte su pune crne od 0,25 pt, nikad rasterirane sive.
+%     3. Jedina siva ploha je 28 %, a podloga koda 8 %.
+%     4. Bijele crte na crnom deblje su od 0,45 pt.
+% =====================================================================
+\providecommand{\bkglas}{1}\providecommand{\bkoker}{0}
+\newif\ifbkglasno \ifnum\bkglas=1 \bkglasnotrue\fi
+\newif\ifbkdvije  \ifnum\bkoker=1 \bkdvijetrue\fi
+
+% ---- boje ------------------------------------------------------------
+\definecolor{bkink}{gray}{0}
+\definecolor{bktext}{gray}{0}
+\definecolor{bkmuted}{gray}{0}
+\definecolor{bkfaint}{gray}{0}
+\definecolor{bkrule}{gray}{0}
+\definecolor{bksiva}{gray}{0.72}
+\definecolor{bkpod}{gray}{0.92}
+\definecolor{shadecolor}{gray}{0.92}
+\definecolor{bkokerboja}{rgb}{0.9098,0.7020,0.2627}
+\ifbkdvije\colorlet{bkdva}{bkokerboja}\else\colorlet{bkdva}{bksiva}\fi
+\ifbkdvije\colorlet{bkznak}{bkokerboja}\else\colorlet{bkznak}{bkink}\fi
+
+% ---- pisma -----------------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{LiterataTekst-Regular.ttf}[Path=fonts/v5/,
+  BoldFont=LiterataTekst-Bold.ttf, ItalicFont=LiterataTekst-Italic.ttf,
+  BoldItalicFont=LiterataTekst-BoldItalic.ttf,
+  Numbers={Proportional,OldStyle}, Ligatures=TeX]
+\setsansfont{JostKnjiga-Regular.ttf}[Path=fonts/v5/,
+  BoldFont=JostKnjiga-Medium.ttf, ItalicFont=JostKnjiga-Italic.ttf,
+  BoldItalicFont=JostKnjiga-Italic.ttf, Ligatures=TeX, WordSpace={0.78,1,1}]
+\setmonofont{JetBrainsKnjiga-Regular.ttf}[Path=fonts/v5/,
+  BoldFont=JetBrainsKnjiga-Bold.ttf, Scale=0.86,
+  RawFeature={-calt,-liga,-clig,-dlig}]
+% Displej: Jost s jednokatnim a (ss01), dakle čista kružnica i crta.
+\newfontfamily\bkgeom{JostKnjiga-Regular.ttf}[Path=fonts/v5/,
+  BoldFont=JostKnjiga-Medium.ttf, StylisticSet=1, Ligatures=TeX]
+% Literata za velike stupnjeve ima vlastiti optički rez.
+\newfontfamily\bkkurziv{LiterataNaslov-Italic.ttf}[Path=fonts/v5/, Ligatures=TeX]
+\newfontfamily\bkpodkurziv{LiterataPodnaslov-Italic.ttf}[Path=fonts/v5/, Ligatures=TeX, Numbers={Proportional,OldStyle}]
+\newfontfamily\bksitno{LiterataSitno-Regular.ttf}[Path=fonts/v5/,
+  ItalicFont=LiterataSitno-Italic.ttf, Ligatures=TeX, Numbers={Proportional,OldStyle}]
+\newcommand{\bkdisplay}{\bkgeom}
+% Formule: slova i brojke iz Literate, znakovi iz TeX Gyre Schole.
+\setmathfont{texgyreschola-math.otf}[Path=fonts/v5/]
+\setmathfont{LiterataTekst-Italic.ttf}[Path=fonts/v5/, range=it/{latin,Latin,greek,Greek}]
+\setmathfont{LiterataTekst-Regular.ttf}[Path=fonts/v5/, range=up/{num,latin,Latin}, Numbers={Lining,Proportional}]
+\setmathfont{texgyreschola-math.otf}[Path=fonts/v5/, range={"221A,"2211,"0302,"0304,"0305,"203E}]
+
+\newcommand{\bkls}[1]{{\addfontfeature{LetterSpace=12}#1}}
+\newcommand{\bklabelfont}{\sffamily\bfseries\fontsize{7.2pt}{9pt}\selectfont}
+\newcommand{\eyebrow}[2][bkink]{{\bklabelfont\color{#1}\bkls{#2}}}
+\newcommand{\bknum}[1]{{\ttfamily\fontsize{9.3pt}{11pt}\selectfont#1}}
+
+% ---- mjere -----------------------------------------------------------
+% Papir nosi napust od 3 mm sa svake strane. Obrezani format je 170 x 240.
+\usepackage{geometry}
+\geometry{paperwidth=176mm, paperheight=246mm, layoutwidth=170mm,
+  layoutheight=240mm, layouthoffset=3mm, layoutvoffset=3mm, twoside,
+  inner=20mm, textwidth=112mm, top=25mm, textheight=542pt,
+  headheight=29.5pt, headsep=8.4mm, footskip=16.4mm,
+  marginparwidth=22mm, marginparsep=5mm}
+\frenchspacing
+\linespread{1}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10}{14}%
+  \abovedisplayskip 9\p@ \@plus2\p@ \@minus2\p@
+  \abovedisplayshortskip 5\p@ \@plus2\p@
+  \belowdisplayshortskip 8\p@ \@plus2\p@ \@minus2\p@
+  \belowdisplayskip \abovedisplayskip \let\@listi\@listI}
+\renewcommand\small{\@setfontsize\small{9}{12.4}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{7.8}{10}}
+\makeatother
+\AtBeginDocument{\normalsize\color{bktext}\setstretch{1}%
+  \setlength{\parskip}{5pt plus 1pt minus .5pt}\setlength{\parindent}{0pt}\raggedbottom
+  \lefthyphenmin=2 \righthyphenmin=3
+  \setlength{\emergencystretch}{1.2em}}
+\widowpenalty=10000 \clubpenalty=10000 \brokenpenalty=2000 \displaywidowpenalty=5000
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.88}
+\setlength{\intextsep}{15pt plus 3pt minus 3pt}
+\setlength{\textfloatsep}{17pt plus 3pt minus 3pt}
+\setlength{\floatsep}{15pt plus 3pt minus 3pt}
+
+\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=bkink,citecolor=bkink,urlcolor=bkink,filecolor=bkink}}
+
+% ---- oblici ----------------------------------------------------------
+\usepackage{tikz}
+% outer sep inače pomakne sidro za 0,2 pt, a align=left raširi razmake na trećinu em
+\tikzset{every node/.append style={outer sep=0pt, execute at begin node={\spaceskip=0pt\xspaceskip=0pt\relax}}}
+\newcommand{\bkdome}[2][bkink]{\tikz[baseline=0pt]{\fill[#1] (0,0) arc[start angle=180, end angle=0, radius=#2/2] -- cycle;}}
+\newcommand{\bkbowl}[2][bkink]{\tikz[baseline=-#2/2]{\fill[#1] (0,0) arc[start angle=180, end angle=360, radius=#2/2] -- cycle;}}
+\newcommand{\bkdot}[2][bkink]{\tikz[baseline=-0.35ex]{\fill[#1] (0,0) circle[radius=#2/2];}}
+\newcommand{\bkring}[2][bkink]{\tikz[baseline=-0.35ex]{\draw[#1, line width=0.8pt] (0,0) circle[radius=#2/2-0.4pt];}}
+% Ravnalo: kratka debela crta na tankoj. Isti znak u glavi, naslovu i kutiji.
+\newcommand{\bkravnalo}[2][\linewidth]{%
+  \hbox to #1{\vbox{\hbox to #1{\vrule width #2 height 1.9pt depth 0pt\hss}\hrule height .25pt}}}
+
+% ---- strana, lijeva ili desna ----------------------------------------
+\newcommand{\bkX}[2]{\ifthispageodd{#1}{#2}}
+
+% =====================================================================
+%  PODLOGA STRANICE   (zvono na rubu, listalica, kazala)  bk.lua
+% =====================================================================
+\directlua{bk = dofile("bk.lua")}
+\newif\ifbkbezruba \bkbezrubafalse
+\newif\ifbkotvor \bkotvorfalse   % na otvaranju poglavlja crta na rubu izostaje
+\newcounter{bkdio}
+\newcounter{bkpogl}
+\makeatletter
+\AddToHook{shipout/background}{%
+  \put(0,0){\directlua{bk.podloga(\the\ReadonlyShipoutCounter,
+     \number\ifx\PreviousTotalPages\@undefined 540\else\PreviousTotalPages\fi,
+     \number\value{page}, \bkglas, \bkoker, \number\value{bkdio},
+     \ifbkbezruba 1\else\ifbkotvor 2\else 0\fi\fi)}}\global\bkotvorfalse}
+\makeatother
+
+% =====================================================================
+%  DIO
+% =====================================================================
+\ExplSyntaxOn
+\tl_new:N \g_bk_partnum_tl
+\tl_new:N \g_bk_partname_tl
+\cs_generate_variant:Nn \seq_set_split:Nnn { NV }
+\NewDocumentCommand{\bkpartsplit}{m}{
+  \seq_set_split:NVn \l_tmpa_seq \c_colon_str {#1}
+  \int_compare:nNnTF { \seq_count:N \l_tmpa_seq } > { 1 }
+    { \tl_gset:Nx \g_bk_partnum_tl { \seq_item:Nn \l_tmpa_seq { 1 } }
+      \tl_gset:Nx \g_bk_partname_tl { \seq_item:Nn \l_tmpa_seq { 2 } } }
+    { \tl_gclear:N \g_bk_partnum_tl \tl_gset:Nn \g_bk_partname_tl {#1} } }
+\cs_new:Npn \bkpartnum {\tl_use:N \g_bk_partnum_tl}
+\cs_new:Npn \bkpartname {\tl_use:N \g_bk_partname_tl}
+\ExplSyntaxOff
+\input{tex/part-introductions.tex}
+\input{podaci-v5.tex}
+
+% Razdjelnica: lijeva stranica, puna crna, crtež iz R/dijelovi.R.
+\newcommand{\bkpartpage}[1]{%
+  \clearpage
+  \KOMAoptions{cleardoublepage=bkpriprema}%
+  \ifodd\value{page}\ifnum\value{bkdio}>0 \thispagestyle{bkpriprema}\else\thispagestyle{empty}\fi\null\clearpage\fi
+  \stepcounter{bkdio}\bkpartsplit{#1}%
+  \phantomsection\addcontentsline{toc}{part}{#1}%
+  \thispagestyle{empty}\global\bkbezrubatrue
+  \ifbkglasno\bkdiocrni{#1}\else\bkdiobijeli{#1}\fi
+  \null\clearpage\global\bkbezrubafalse}
+\newcommand{\bkdiomapa}{images/dijelovi_\ifbkdvije oker\else crna\fi}
+\newcommand{\bkdiocrni}[1]{%
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]
+    \fill[black] (-1,-1) rectangle (178,248);
+    \node[anchor=south west, inner sep=0pt] at (0,28) {\includegraphics{\bkdiomapa/0\arabic{bkdio}.pdf}};
+    \fill[white] (0,27.15) rectangle (176,28);
+    \fill[\ifbkdvije bkokerboja\else white\fi] (47,212) circle[radius=10.5];
+    \draw[white, line width=.9pt] (47,201.5) -- (47,\ifnum\value{bkdio}=6 156\else 128\fi);
+    \node[inner sep=0pt, text=black, font=\bkgeom\bfseries\fontsize{19}{19}\selectfont] at (47,212) {\bkdiobroj};
+    \node[anchor=base west, inner sep=0pt, text=white, text width=110mm, align=left, font=\fontsize{41}{45}\selectfont] (nas) at (62,206.6)
+      {\bkdionaslov};
+    \node[anchor=north west, inner sep=0pt, text=white, text width=96mm, align=left] at ([yshift=-6.5mm]nas.south west)
+      {\setlength{\parskip}{0pt}{\fontsize{9.6pt}{13.4pt}\selectfont\raggedright\bkdiouvod\par}\vskip 5.4mm\bkdiopopis{white}};
+    \node[anchor=north west, inner sep=0pt, text=white, text width=94mm, align=left] at (62,20.6)
+      {\setlength{\parskip}{0pt}\sffamily\fontsize{7.8pt}{10.4pt}\selectfont\raggedright\bkdiocrtez\par};
+    \node[anchor=north west, inner sep=0pt, text=white] at (18,20.6)
+      {\eyebrow[white]{\bkdioime}};
+  \end{tikzpicture}}
+\newcommand{\bkdiobijeli}[1]{%
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]
+    \fill[black] (47,130) ++(-32,0) arc[start angle=180, end angle=0, radius=32] -- cycle;
+    \fill[white] (47,130) ++(-14,0) arc[start angle=180, end angle=0, radius=14] -- cycle;
+    \fill[bkdva] (47,130) ++(-5,0) arc[start angle=180, end angle=0, radius=5] -- cycle;
+    \draw[black, line width=.8pt] (47,162) -- (47,186);
+    \draw[black, line width=.8pt] (47,130) -- (47,144);
+    \fill[black] (0,129.15) rectangle (176,130);
+    \node[anchor=base west, inner sep=0pt, text width=120mm, align=left, font=\fontsize{41}{45}\selectfont] (nas) at (41,107) {\bkdionaslov};
+    \node[anchor=north west, inner sep=0pt, text width=112mm, align=left] at ([yshift=-6.5mm]nas.south west)
+      {\setlength{\parskip}{0pt}{\fontsize{9.6pt}{13.4pt}\selectfont\raggedright\bkdiouvod\par}\vskip 5.4mm\bkdiopopis{black}};
+  \end{tikzpicture}}
+% Popis poglavlja dijela, brojke u monou, tanke crte.
+\newcommand{\bkpopisred}[3]{%
+  \hbox to \linewidth{\strut{\ttfamily\fontsize{9pt}{10pt}\selectfont\makebox[9mm][l]{#1}}%
+    {\sffamily\fontsize{11pt}{12pt}\selectfont #2}\hfill
+    {\ttfamily\fontsize{9pt}{10pt}\selectfont\pageref*{audit-ch#1}}}\nointerlineskip\vskip 1.6pt
+  {\color{#3}\hrule height .5pt}\vskip 3.6pt}
+
+% =====================================================================
+%  POGLAVLJE
+% =====================================================================
+\newif\ifbookeyebrow \bookeyebrowtrue
+\newif\ifbklabeled \bklabeledfalse
+\newcommand{\bkchapterid}{}
+\newif\ifbkafterlead \bkafterleadfalse
+\newcommand{\bkmotivmapa}{images/motivi_\ifbkdvije oker\else crna\fi}
+\setkomafont{chapter}{\bkgeom\mdseries\color{bkink}}
+\setkomafont{part}{\bkgeom\mdseries\color{bkink}}
+\renewcommand*{\chapterformat}{}
+\renewcommand*{\chapterpagestyle}{bkotvaranje}
+\renewcommand*{\chapterheadstartvskip}{}
+\renewcommand*{\chapterheadendvskip}{}
+\newbox\bknaslovbox
+\newdimen\bknaslovvis
+\newcommand{\bknaslovstil}{\bkgeom\mdseries\color{bkink}\fontsize{35}{36.5}\selectfont}
+
+% Crtica u naslovu na otvaranju postaje novi redak (regresija, opći okvir).
+\ExplSyntaxOn
+\NewDocumentCommand{\bknaslovtekst}{m}{\tl_set:Nn \l_tmpa_tl {#1}
+  \regex_replace_all:nnN { \s*\-\-\-\s* } { \c{newline} } \l_tmpa_tl
+  \exp_args:NV \MakeLowercase \l_tmpa_tl}
+\ExplSyntaxOff
+\newcommand{\BookChapHead}[1]{%
+  \ifbklabeled
+    \setcounter{bkpogl}{\numexpr\bkchapterid\relax}%
+    \begingroup\edef\bkx{\endgroup\noexpand\markboth{\bkchapterid\noexpand\quad\unexpanded{#1}}{\unexpanded{#1}}}\bkx
+    \ifbkglasno\bkotvoriglasno{#1}\else\bkotvoritiho{#1}\fi
+  \else\bkotvoriobicno{#1}\fi}
+\renewcommand{\chapterlinesformat}[3]{\BookChapHead{#3}}
+\renewcommand{\chapterlineswithprefixformat}[3]{\BookChapHead{#3}}
+
+% Glasno. Disk stoji na osi motiva, naslov lijevo, podnaslov ispod, a ispod
+% osnovice opis crteža i tri broja. Tekst počinje uvijek na istoj visini.
+\newcommand{\bkdiooznaka}{\ifnum\value{bkdio}<6 \bkpartnum\hspace{9pt}\fi}
+\newcommand{\bkotvoriglasno}[1]{\global\bkotvortrue
+  \setbox\bknaslovbox=\vbox{\hsize=88mm\parskip0pt\raggedright\hyphenpenalty=10000\bknaslovstil\strut\bknaslovtekst{#1}\par}%
+  \global\bknaslovvis=\dimexpr\ht\bknaslovbox+10.95pt\relax % donji rub zadnjega retka, bez obzira na slova
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]
+    \begin{scope}[shift={(3,3)}]
+      \node[anchor=south west, inner sep=0pt] at (20,113) {\includegraphics{\bkmotivmapa/\bkchapterid.pdf}};
+      \draw[black, line width=.8pt] (126,177) -- (126,195);
+      \fill[\ifbkdvije bkokerboja\else black\fi] (126,204.5) circle[radius=10.5];
+      \node[inner sep=0pt, text=\ifbkdvije black\else white\fi, font=\bkgeom\bfseries\fontsize{25}{25}\selectfont] at (126,204.5) {\bkchapterid};
+      \fill[black] (20,112.15) rectangle (174,113);
+      \node[anchor=north west, inner sep=0pt] at (20,210.6) {\box\bknaslovbox};
+      \node[anchor=north west, inner sep=0pt, text width=139mm] at (20,108.6) {\bkmotivopis};
+    \end{scope}
+  \end{tikzpicture}%
+  \vbox to 121mm{\vss}\par}
+
+% Tiho. Raspored V3: disk, os, oznaka dijela, naslov, podnaslov, crta.
+\newcommand{\bkotvoritiho}[1]{%
+  \raggedright
+  \noindent\begin{tikzpicture}[x=1mm, y=1mm]
+    \fill[\ifbkdvije bkokerboja\else black\fi] (10.5,0) circle[radius=10.5];
+    \node[text=\ifbkdvije black\else white\fi, inner sep=0pt, font=\bkgeom\bfseries\fontsize{25}{25}\selectfont] at (10.5,0) {\bkchapterid};
+    \draw[bkink, line width=0.8pt] (10.5,-10.5) -- (10.5,-22);
+  \end{tikzpicture}\par\vskip 3mm
+  {\eyebrow{\bkdiooznaka\MakeUppercase{\bkpartname}}\par}\vskip 3.2mm
+  {\hsize=88mm\linewidth\hsize\bknaslovstil\bknaslovtekst{#1}\par}\vskip 1mm}
+
+\newcommand{\bkotvoriobicno}[1]{%
+  \vbox to 47mm{\vfil\raggedright{\hsize=92mm\linewidth\hsize\bknaslovstil\fontsize{32}{34}\selectfont\MakeLowercase{#1}\par}\vskip 4mm\bkravnalo{9mm}}\vskip 5mm}
+
+% Podnaslov. Širina se sužava dok broj redaka ostaje isti, pa zadnji redak
+% nikad ne nosi samo jednu riječ.
+\newcommand{\bkleadslog}{\raggedright\hyphenpenalty=10000\bkpodkurziv\fontsize{13}{17}\selectfont\color{bkink}\noindent\ignorespaces}
+\NewDocumentEnvironment{bkchapterlead}{+b}{\par
+  \dimen0=\ifbkglasno86mm\else\linewidth\fi
+  \setbox0=\vbox{\hsize=\dimen0\parskip0pt\bkleadslog#1\par}\dimen2=\ht0
+  \loop\dimen4=\dimexpr\dimen0-1.5mm\relax\setbox2=\vbox{\hsize=\dimen4\parskip0pt\bkleadslog#1\par}%
+  \ifdim\ht2>\dimen2\else\dimen0=\dimen4\setbox0=\box2\repeat
+  \ifbkglasno
+    \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]
+      \path (23mm,213.6mm) ++(0,-\bknaslovvis) ++(0,-2.6mm) node[anchor=north west, inner sep=0pt] {\box0};
+    \end{tikzpicture}%
+  \else
+    \noindent\box0\par\vskip 4.5mm\bkravnalo{9mm}\vskip 4mm
+  \fi
+  \global\bkafterleadtrue}{}
+
+% =====================================================================
+%  ODJELJCI
+% =====================================================================
+\setkomafont{section}{\sffamily\bfseries\fontsize{14.4}{18}\selectfont\color{bkink}}
+\setkomafont{subsection}{\sffamily\bfseries\fontsize{11.2}{14}\selectfont\color{bkink}}
+\setkomafont{subsubsection}{\sffamily\bfseries\fontsize{10}{13}\selectfont\color{bkink}}
+\RedeclareSectionCommand[beforeskip=20pt plus 4pt minus 3pt, afterskip=5pt plus 1pt]{section}
+\RedeclareSectionCommand[beforeskip=14pt plus 3pt minus 2pt, afterskip=3pt plus 1pt]{subsection}
+\makeatletter
+\renewcommand{\sectionlinesformat}[4]{%
+  \Ifstr{#1}{section}{%
+    \parbox[b]{\linewidth}{\bkravnalo{9mm}\par\vspace{5.5pt}\raggedright\hskip #2#3#4}%
+  }{\@hangfrom{\hskip #2#3}{#4}}}
+\makeatother
+% Zadaci su sekundarni tekst, pola stupnja manji od glavnoga.
+\newcommand{\bkzadacislog}{\fontsize{9.4}{13}\selectfont\setlength{\parskip}{4.5pt plus 1pt minus .5pt}}
+% Razina zadataka: disk s rednim brojem.
+\newcommand{\bkrazina}[1]{\tikz[baseline=(b.base)]{\node[circle, fill=bkink, text=white, inner sep=0pt, minimum size=13.5pt, font=\sffamily\bfseries\fontsize{8.6}{8.6}\selectfont] (b) {#1};}\hspace{6pt}}
+
+% =====================================================================
+%  GLAVA I PODNOŽJE
+% =====================================================================
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\automark[section]{chapter}
+\setkomafont{pagehead}{\normalfont}\setkomafont{pagefoot}{\normalfont}
+\newlength{\bkpuna}\setlength{\bkpuna}{139mm}
+\newcommand{\bkglavaL}{% parna: vanjski rub je lijevo
+  \makebox[\textwidth][r]{\vbox{\hsize=\bkpuna\hbox to \bkpuna{\strut\eyebrow{\MakeUppercase{\leftmark}}\hss}\kern 1.5pt\bkravnalo[\bkpuna]{9mm}}}}
+\newcommand{\bkglavaD}{% neparna: vanjski rub je desno
+  \makebox[\textwidth][l]{\vbox{\hsize=\bkpuna\hbox to \bkpuna{\hss\strut{\sffamily\fontsize{8.3pt}{10pt}\selectfont\rightmark}}\kern 1.5pt%
+    \hbox to \bkpuna{\vbox{\hbox to \bkpuna{\hss\vrule width 9mm height 1.9pt depth 0pt}\hrule height .25pt}}}}}
+\newcommand{\bkfolio}{{\sffamily\bfseries\fontsize{9.4pt}{10pt}\selectfont\thepage}}
+\lehead{\bkglavaL}\rohead{\bkglavaD}
+\lefoot*{\hspace*{-27mm}\makebox[22mm][l]{\bkfolio}}
+\rofoot*{\makebox[22mm][r]{\bkfolio}\hspace*{-27mm}}
+\KOMAoptions{headsepline=off,footsepline=off}
+\pagestyle{scrheadings}
+\newpairofpagestyles{bkotvaranje}{}
+\pagestyle{bkotvaranje}\clearpairofpagestyles
+\lefoot*{\hspace*{-27mm}\makebox[22mm][l]{\bkfolio}}
+\rofoot*{\makebox[22mm][r]{\bkfolio}\hspace*{-27mm}}
+\ifbkglasno
+\rohead{\makebox[\textwidth][l]{\vbox{\hsize=\bkpuna\hbox to \bkpuna{\strut\eyebrow{\bkdiooznaka\MakeUppercase{\bkpartname}}\hss}\kern 1.5pt\bkravnalo[\bkpuna]{9mm}}}}
+\fi
+\pagestyle{scrheadings}
+
+% Prazna stranica nije prazna: predviđanje prije čitanja.
+\DeclareNewLayer[background, page, contents={\bkpripremaslog}]{bkprip.sloj}
+\DeclareNewPageStyleByLayers{bkpriprema}{bkprip.sloj}
+\KOMAoptions{cleardoublepage=empty}
+
+% =====================================================================
+%  SADRŽAJ  (slaže ga bk.lua iz .toc datoteke)
+% =====================================================================
+% Stranica se lomi samo ispred dijela ili ispred poglavlja, nikad usred popisa odjeljaka
+% i nikad između naslova dijela i njegova prvog poglavlja.
+\newif\ifbktocizadijela \bktocizadijelafalse
+\newcommand{\bktocdio}[2]{\par\penalty-200\vskip 11pt\noindent\bkravnalo{9mm}\par\nobreak\vskip 3pt
+  \noindent\hbox to \linewidth{\eyebrow{#1}\hfill\bknum{#2}}\par\nobreak\vskip 1pt\global\bktocizadijelatrue}
+\newcommand{\bktocpogl}[3]{\par\ifbktocizadijela\nobreak\global\bktocizadijelafalse\else\penalty-100\fi\vskip 6.5pt\noindent
+  \hbox to \linewidth{\makebox[9mm][l]{\bknum{#1}}{\sffamily\fontsize{12pt}{14pt}\selectfont#2}\hfill\bknum{#3}}\par\nobreak\vskip 1.5pt}
+\newcommand{\bktocods}[1]{{\leftskip=9mm\rightskip=14mm plus 3em\parindent0pt\parskip0pt\interlinepenalty=10000
+  \sffamily\fontsize{8.6pt}{11.6pt}\selectfont\noindent#1\par}}
+\newcommand{\bktocstr}[1]{\nobreak\hspace{3.5pt}{\ttfamily\fontsize{8pt}{9pt}\selectfont#1}}
+\makeatletter
+\newcommand{\bksadrzaj}{%
+  \bkotvoriobicno{Sadržaj}\markboth{Sadržaj}{Sadržaj}{\setlength{\parskip}{0pt}\directlua{bk.sadrzaj()}\par}\setbox0=\vbox{\hfuzz=\maxdimen\hbadness=10000 \@starttoc{toc}}}
+\makeatother
+
+% =====================================================================
+%  KUTIJE
+% =====================================================================
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{marginnote}
+\usepackage{multicol}
+\usepackage{qrcode}
+% Crna oznaka na tankoj crti.
+\newcommand{\bkoznakacrna}[2]{\noindent\hbox to \linewidth{\vbox{\hbox{\colorbox{black}{%
+   \rule[-2.2pt]{0pt}{11pt}\hspace{1.5pt}#1\hspace{5pt}\eyebrow[white]{#2}\hspace{1.5pt}}}}\hss}\par}
+\newcommand{\bkoznakabijela}[2]{\noindent\hbox to \linewidth{\vbox{\hbox{\setlength{\fboxrule}{.8pt}\fcolorbox{black}{white}{%
+   \rule[-2.2pt]{0pt}{11pt}\hspace{1.5pt}#1\hspace{5pt}\eyebrow{#2}\hspace{1.5pt}}}}\hss}\par}
+\newcommand{\bkkutija}{\fontsize{9.2pt}{12.8pt}\selectfont\setlength{\parskip}{4pt plus 1pt}}
+\newcommand{\bkzatvori}{\par\nobreak\vskip 7pt\nobreak\hrule height .25pt\vspace{13pt}\normalfont\normalsize}
+
+% Odmah iza naslova okvir ne smije prijeći na novu stranicu bez naslova.
+\makeatletter\newcommand{\bkprostor}[1]{\par\if@nobreak\else\Needspace{#1\baselineskip}\fi}\makeatother
+\newenvironment{calloutvinjeta}{\par
+  \ifbkafterlead\global\bkafterleadfalse\else\vspace{6pt}\fi
+  {\noindent\bkdome[\ifbkdvije bkokerboja\else bkink\fi]{15pt}\par}\nobreak\vspace{3pt}}
+  {\par\nobreak\vskip 7pt\nobreak\hrule height .25pt\vspace{9pt}}
+\newenvironment{calloutdivljina}{\bkprostor{8}\vspace{13pt}%
+  \bkoznakacrna{\bkdot[bkokerbijela]{6pt}}{STATISTIKA U DIVLJINI}\nobreak\vspace{7pt}\bkkutija}{\bkzatvori}
+\ifbkdvije\colorlet{bkokerbijela}{bkokerboja}\else\colorlet{bkokerbijela}{white}\fi
+\newenvironment{calloutmodel}{\bkprostor{8}\vspace{13pt}%
+  \bkoznakabijela{\bkring{6pt}}{PITAJTE MODEL}\nobreak\vspace{7pt}\bkkutija}{\bkzatvori}
+\newenvironment{calloutgreska}{\bkprostor{10}\vspace{13pt}%
+  \bkoznakabijela{\bkbowl{10pt}}{NAĐITE GREŠKU}\nobreak\vspace{7pt}\bkkutija}{\bkzatvori}
+\newenvironment{calloutgreskaduga}{\begin{calloutgreska}}{\end{calloutgreska}}
+\newenvironment{calloutgreskazadrzi}{\begin{calloutgreska}}{\end{calloutgreska}}
+\newenvironment{calloutprimjer}{\par\vspace{13pt}\bkoznakabijela{\bkdot{6pt}}{RAZRAĐENI PRIMJER}\vspace{7pt}\bkkutija}{\bkzatvori}
+\newenvironment{calloutsazetak}{\par\vspace{13pt}\bkoznakacrna{}{SAŽETAK POGLAVLJA}\vspace{7pt}\bkkutija}{\bkzatvori}
+\newenvironment{calloutsazetaktijelo}{\par}{\par\vspace{3pt}}
+% Definicija je os s diskom na vrhu.
+\newenvironment{calloutdefinicija}{%
+  \begin{tcolorbox}[enhanced, sharp corners, boxrule=0pt, frame hidden,
+    colback=white, left=5mm, right=0pt, top=0pt, bottom=0pt, boxsep=0pt,
+    before skip=11pt, after skip=11pt,
+    overlay unbroken and first={\draw[bkink, line width=1.2pt] ([xshift=1.3mm]frame.north west) -- ([xshift=1.3mm]frame.south west);
+      \fill[\ifbkdvije bkokerboja\else bkink\fi] ([xshift=1.3mm, yshift=-1.6mm]frame.north west) circle[radius=1.3mm];
+      \ifbkdvije\draw[bkink, line width=.8pt] ([xshift=1.3mm, yshift=-1.6mm]frame.north west) circle[radius=1.3mm];\fi},
+    overlay middle and last={\draw[bkink, line width=1.2pt] ([xshift=1.3mm]frame.north west) -- ([xshift=1.3mm]frame.south west);}]%
+  \renewcommand{\textbf}[1]{{\sffamily\bfseries\fontsize{10.4pt}{14pt}\selectfont ##1}}%
+}{\end{tcolorbox}}
+
+% Pojmovi: hrvatski lijevo, engleski desno, u dva stupca.
+\newcommand{\bkpojam}[2]{\begingroup\par\noindent\setbox0=\hbox{\itshape #2}%
+  \ifdim\wd0>.94\hsize \strut #1\par\nobreak{\raggedleft\hyphenpenalty=10000\itshape\strut #2\strut\par}%
+  \else\parfillskip=0pt\finalhyphendemerits=0\strut #1\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil\hbox{\itshape #2}\strut\par\fi
+  \nobreak\vskip .6pt\hrule height .25pt\vskip 1.4pt\endgroup}
+\newenvironment{bkpojmovi}{\par\begingroup\setlength{\columnsep}{7mm}\setlength{\parskip}{0pt}\begin{multicols}{2}\raggedcolumns\fontsize{8.9pt}{11.4pt}\selectfont}
+  {\end{multicols}\endgroup\par}
+
+% Rječnik u dva stupca: hrvatski uspravno, engleski kurzivom, mjesto na kraju.
+\newenvironment{bkrjecnik}{\par\begingroup\setlength{\columnsep}{8mm}\setlength{\parskip}{0pt}\begin{multicols}{2}\raggedcolumns
+  \fontsize{8.7pt}{11.2pt}\selectfont\hyphenpenalty=10000\exhyphenpenalty=5000\rightskip=0pt plus 4em\relax}{\end{multicols}\endgroup\par}
+\newcommand{\bkslovo}[1]{\par\penalty-300\vskip 8pt plus 3pt\bkravnalo{5mm}\nobreak\vskip 2.5pt
+  {\noindent\bkgeom\bfseries\fontsize{13}{14}\selectfont #1\par}\nobreak\vskip 1.5pt}
+\newcommand{\bkrijec}[3]{\par\noindent\hangindent=3mm\hangafter=1
+  #1\hskip .5em plus .1em{\itshape #2}\hskip .6em plus .2em\hbox{\sffamily\fontsize{7.8pt}{9pt}\selectfont #3}\par\penalty0\vskip 1.8pt plus .6pt}
+
+% QR uz sliku pokusa, u vanjskoj margini.
+\newcommand{\bkqrblok}[4]{\vtop{\hsize=22mm\parskip0pt\parindent0pt#1%
+  \qrset{height=17mm, level=M, padding=false}\leavevmode\hbox{\qrcode{#3}}\par\vskip 4pt
+  {\sffamily\bfseries\fontsize{7.2pt}{9pt}\selectfont\bkls{POKUS #2}\par}\vskip 1pt
+  {\sffamily\fontsize{7.6pt}{9.7pt}\selectfont #4\par}}}
+\newcommand{\bkqr}[3]{\vbox to 0pt{\parskip0pt\parindent0pt\noindent
+  \ifthispageodd{\hbox to \linewidth{\hfill\rlap{\hspace{5mm}\bkqrblok{\raggedright}{#1}{#2}{#3}}}}%
+    {\hbox to \linewidth{\llap{\bkqrblok{\raggedleft}{#1}{#2}{#3}\hspace{5mm}}\hfill}}\vss}\nointerlineskip}
+
+% =====================================================================
+%  TABLICE I SLIKE
+% =====================================================================
+\setlength{\heavyrulewidth}{0.9pt}\setlength{\lightrulewidth}{0.45pt}
+\setlength{\aboverulesep}{2.2pt}\setlength{\belowrulesep}{2.6pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.0}
+\newcommand{\bkth}[1]{{\sffamily\bfseries\fontsize{8.4pt}{10.2pt}\selectfont #1}}
+\newcommand{\bkred}{\noalign{\vskip 2.4pt\hrule height .25pt\vskip 2.6pt}}
+\newcommand{\bktabslog}{\fontsize{9pt}{11.6pt}\selectfont}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}\setlength{\LTpre}{10pt}\setlength{\LTpost}{10pt}
+\usepackage{caption}
+\DeclareCaptionFormat{bkopis}{\raggedright#1#2#3\par}
+\DeclareCaptionLabelFormat{bkoznaka}{\eyebrow{\MakeUppercase{#1} #2}}
+\captionsetup{format=bkopis, labelformat=bkoznaka, labelsep=none, justification=raggedright,
+  singlelinecheck=false, font={sf}, textfont={sf}, skip=5pt}
+\DeclareCaptionFont{bkslog}{\sffamily\fontsize{8.7pt}{11.4pt}\selectfont}
+\captionsetup{font=bkslog, textfont=bkslog}
+\DeclareCaptionLabelSeparator{bkraz}{\hspace{6pt}}
+\captionsetup{labelsep=bkraz}
+\captionsetup[table]{position=top, skip=4pt}
+\renewcommand*{\marginfont}{\sffamily\fontsize{7.8pt}{10pt}\selectfont\color{bkink}\raggedright\hyphenpenalty=10000 }
+
+% ---- numeracija teorema ----------------------------------------------
+\newcommand{\bkchaptermeta}[4]{}
+\newcommand{\bklead}[1]{#1}

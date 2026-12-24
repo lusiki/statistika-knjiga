@@ -1,0 +1,49 @@
+% korica_v5.tex   omot 17 x 24 s hrptom i napustom od 3 mm (lualatex, dva prolaza)
+% \hrbat je širina hrpta u mm. Konačna vrijednost dolazi od tiskare.
+\documentclass{article}
+\providecommand{\hrbat}{26}
+\usepackage[paperwidth=\dimexpr 346mm+\hrbat mm\relax, paperheight=246mm, margin=0mm]{geometry}
+\usepackage{fontspec}\usepackage{xcolor}\usepackage{tikz}\usepackage{qrcode}\pagestyle{empty}\parindent0pt
+\newfontfamily\geom{JostKnjiga-Regular.ttf}[Path=fonts/v5/,BoldFont=JostKnjiga-Medium.ttf,StylisticSet=1,Ligatures=TeX]
+\newfontfamily\jost{JostKnjiga-Regular.ttf}[Path=fonts/v5/,BoldFont=JostKnjiga-Medium.ttf,Ligatures=TeX]
+\newfontfamily\kosa{LiterataNaslov-Italic.ttf}[Path=fonts/v5/,Ligatures=TeX]
+\newfontfamily\lit{LiterataTekst-Regular.ttf}[Path=fonts/v5/,Ligatures=TeX,Numbers=OldStyle]
+\definecolor{mustard}{HTML}{E8B343}\definecolor{navy}{HTML}{1E3F7A}\definecolor{cream}{HTML}{F2E8D5}
+\definecolor{red}{HTML}{D1472F}\definecolor{ink}{HTML}{1B1A17}
+\newcommand{\kup}[2]{\fill[#1] (\osx,\dno) ++(-#2,0) arc[start angle=180, end angle=0, radius=#2] -- cycle;}
+\frenchspacing
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}, shift={(3,3)}]
+  \pgfmathsetmacro{\pr}{170+\hrbat}\pgfmathsetmacro{\osx}{\pr+126}\def\dno{34}
+  \fill[mustard] (-4,-4) rectangle (\pr+175,245);
+  \node[anchor=south west, inner sep=0pt] at (-3,\dno) {\includegraphics{images/korica_mreza.pdf}};
+  \begin{scope}\clip (\pr-40,\dno) rectangle (\pr+178,240);
+    \kup{navy}{58}\kup{cream}{36}\kup{red}{13.4}\end{scope}
+  \draw[ink, line width=1pt] (\osx,\dno) -- (\osx,\dno+116);
+  \fill[ink] (-4,\dno-1.2) rectangle (\pr+175,\dno);
+  \fill[ink] (\osx,\dno+129) circle[radius=17];
+  \node[inner sep=0pt, text=mustard, font=\geom\bfseries\fontsize{38}{38}\selectfont] at (\osx,\dno+129) {101};
+  % prednja strana
+  \node[anchor=base west, inner sep=0pt, text=ink] at (\pr+13.6,205) {\geom\fontsize{71}{71}\selectfont statistika};
+  \node[anchor=north west, inner sep=0pt, text=ink, align=left] at (\pr+15.5,195.5) {\kosa\fontsize{22.5}{29}\selectfont uvod u analizu podataka\\[1mm]\kosa\fontsize{22.5}{29}\selectfont za društvene znanosti};
+  \node[anchor=base west, inner sep=0pt, text=ink] at (\pr+15.5,19) {\jost\bfseries\fontsize{12.5}{15}\selectfont Luka Šikić};
+  \node[anchor=base west, inner sep=0pt, text=ink] at (\pr+58,19) {\jost\bfseries\fontsize{12.5}{15}\selectfont Petra Palić};
+  % hrbat
+  \begin{scope}[shift={(170+\hrbat/2,0)}]
+    \node[rotate=-90, anchor=west, inner sep=0pt, text=ink] at (0,225) {\geom\fontsize{25}{25}\selectfont statistika 101};
+    \node[rotate=-90, anchor=east, inner sep=0pt, text=ink] at (0,66) {\jost\bfseries\fontsize{10}{12}\selectfont Šikić\quad Palić};
+  \end{scope}
+  \fill[ink] (170+\hrbat/2-6,\dno-14) arc[start angle=180, end angle=0, radius=6] -- cycle;
+  % stražnja strana, tekst iz inačice V4
+  \node[anchor=base west, inner sep=0pt, text=ink] at (15,205) {\geom\fontsize{31}{34}\selectfont Koliko nam brojke};
+  \node[anchor=base west, inner sep=0pt, text=ink] at (15,192) {\kosa\fontsize{31}{34}\selectfont doista govore?};
+  \node[anchor=north west, inner sep=0pt, text=ink] at (15,181) {\begin{minipage}{118mm}\raggedright\lit\fontsize{11}{16.4}\selectfont
+    Na sveučilište je primljen veći udio prijavljenih muškaraca nego žena. Kad usporedimo prijave po odjelima, slika se mijenja. Kako objasniti tu razliku?\par\vskip 3mm
+    Od upisa na sveučilište do odluka algoritama, Luka Šikić i~Petra Palić pokazuju kako provjeriti odakle dolaze podaci, što iz njih možemo zaključiti i gdje treba stati.\par\end{minipage}};
+  \fill[cream] (15,54) rectangle (57,82);
+  \node[inner sep=0pt, text=ink, align=center] at (36,68) {\jost\fontsize{8.5}{11}\selectfont ISBN i crtični kod};
+  \fill[cream] (126,54) rectangle (154,82);
+  \node[inner sep=0pt] at (140,68) {\qrset{height=24mm,level=M,padding=false}\qrcode{https://lusiki.github.io/statistika-knjiga/}};
+  \node[anchor=base west, inner sep=0pt, text=ink] at (15,19) {\jost\bfseries\fontsize{9}{11}\selectfont Hrvatsko katoličko sveučilište};
+\end{tikzpicture}\null
+\end{document}

@@ -1,0 +1,96 @@
+% podaci-v5.tex   natpisi razdjelnica, opisi motiva i pitanja za predviđanje
+\newcommand{\bkdiobroj}{\ifcase\value{bkdio}\or I\or II\or III\or IV\or V\else 18\fi}
+\newcommand{\bkdioime}{\ifcase\value{bkdio}\or PRVI DIO\or DRUGI DIO\or TREĆI DIO\or ČETVRTI DIO\or PETI DIO\else ZAVRŠNICA\fi}
+\newcommand{\bkveliki}[1]{{\bkgeom\mdseries\fontsize{41}{45}\selectfont #1}}
+\newcommand{\bkkosi}[1]{{\bkkurziv\fontsize{40}{45}\selectfont #1}}
+\newcommand{\bkdionaslov}{\fontsize{41}{45}\selectfont\ifcase\value{bkdio}\or
+  \bkveliki{statističko}\\ \bkkosi{mišljenje}\or
+  \bkveliki{opisivanje}\\ \bkkosi{podataka}\or
+  \bkveliki{od uzorka}\\ \bkkosi{do populacije}\or
+  \bkveliki{zaključivanje}\or
+  \bkveliki{modeli}\else
+  \bkveliki{završnica}\fi}
+\newcommand{\bkdiouvod}{\ifcase\value{bkdio}\or\BookPartIntro{DIO I:}\or\BookPartIntro{DIO II:}\or\BookPartIntro{DIO III:}\or\BookPartIntro{DIO IV:}\or\BookPartIntro{DIO V:}\else\BookPartIntro{ZAVRŠNICA}\fi}
+\newcommand{\bkdiopopisY}{180}
+\newcommand{\bkdiopopis}[1]{\setlength{\parskip}{0pt}\ifcase\value{bkdio}\or
+  \bkpopisred{01}{Zašto statistika}{#1}\bkpopisred{02}{Mjerenje i istraživački dizajn}{#1}\bkpopisred{03}{Kako brojke zavode}{#1}\or
+  \bkpopisred{04}{Sažimanje podataka}{#1}\bkpopisred{05}{Vizualizacija kao argument}{#1}\bkpopisred{06}{Povezanost}{#1}\or
+  \bkpopisred{07}{Vjerojatnost koliko treba}{#1}\bkpopisred{08}{Uzorkovanje}{#1}\bkpopisred{09}{Procjena}{#1}\or
+  \bkpopisred{10}{Logika testiranja}{#1}\bkpopisred{11}{Veličina učinka i snaga}{#1}\bkpopisred{12}{Kriza i obnova}{#1}\or
+  \bkpopisred{13}{Kategorički podaci}{#1}\bkpopisred{14}{Uspoređivanje dviju grupa}{#1}\bkpopisred{15}{Uspoređivanje više grupa}{#1}\bkpopisred{16}{Regresija, opći okvir}{#1}\bkpopisred{17}{Statistika u doba algoritama}{#1}\else
+  \bkpopisred{18}{Vaše prvo istraživanje}{#1}\fi}
+\newcommand{\bkdiocrtez}{\ifcase\value{bkdio}\or
+  Kupola knjige, četrdeset i četiri puta. Polumjer raste s korijenom iz n, pa svaki prsten ima jednaku površinu.\or
+  Dnevne minute 300 zamišljenih ispitanika i trideset širina izglađivanja. Os je medijan od 39 minuta.\or
+  Sedamdeset uzoraka od po 25 osoba iz iste populacije. Debela crta je cijela populacija, a os njezina sredina.\or
+  Snaga testa za uzorke od 10 do 400 osoba po skupini. Os je učinak nula, pri kojem svaka krivulja pada na 5 posto.\or
+  Osamdeset uzoraka od po 40 osoba i osamdeset pravaca. Os je prosječna dob, ondje je pravac najsigurniji.\else
+  Kupola iz prvog dijela zatvorila se u puni disk.\fi}
+
+% ---- opisi motiva ----------------------------------------------------
+\input{images/motivi_brojevi.tex}
+% Ćelija s brojem: tanka crta, natpis, broj. Do četiri u retku.
+\newcommand{\bkcelija}[3]{\hspace{3mm}\vtop{\hsize=#1\hrule height .25pt\vskip 1.6pt
+  {\sffamily\fontsize{7.3pt}{8.8pt}\selectfont\hbox to \hsize{\vrule width 0pt height 7.6pt depth 2.2pt#2\hss}}\vskip .4pt
+  {\ttfamily\bfseries\fontsize{10.4pt}{12pt}\selectfont\hbox to \hsize{\vrule width 0pt height 8.6pt depth 2.4pt#3\hss}}}}
+\newcommand{\bkopistekst}{\ifcase\value{bkpogl}\or
+  Berkeley 1973. Šest malih kupola su odjeli od A do F, velika je njihov zbroj. Svijetli dio je udio primljenih, lijevo muškarci, desno žene.\or
+  Četiri mjerna postupka i ista prava vrijednost. Odozgo su pouzdan i valjan, pouzdan i pomaknut, raspršen oko cilja te raspršen i pomaknut.\or
+  Isti brojnik i tri nazivnika. Crna kupola je 90 prepoznatih zapisa.\or
+  Svaki disk je jedan od 300 ispitanika, poredan po dnevnim minutama na logaritamskoj ljestvici. Os je medijan i dijeli ih na pola.\or
+  Četiri prosjeka nacrtana dvaput. Lijevo ih nosi površina diska, a desno duljina crte.\or
+  Države Europske unije prema zaposlenosti i riziku siromaštva. Površina diska je doprinos korelaciji, crno naniže, svijetlo naviše.\or
+  Šezdeset nizova bacanja novčića teče odozgo prema dolje. Os je udio od jedne polovine.\or
+  Raspodjele sredina uzoraka od jedne do 64 osobe iz iste populacije. Os je populacijska sredina 4,88.\or
+  Pedeset intervala od 95 posto. Os je prava vrijednost, a debele crte su intervali koji je promašuju.\or
+  Tristo permutacija bez stvarne razlike. Os je opažena razlika, a puni diskovi su permutacije s jednakom ili većom razlikom.\or
+  Lijevo je svijet bez učinka, desno svijet s učinkom. Os je kritična granica, a crna ploha snaga testa.\or
+  Sedamnaest laboratorija ponavlja isti pokus. Os je nula, crna kupola objedinjena procjena, a druga izvorni učinak.\or
+  Dob u retcima, izvor vijesti u stupcima. Površina diska je broj osoba, a os odvaja digitalne izvore od tradicionalnih.\or
+  Šezdeset osoba prije i poslije. Tanke crte rastu, svijetle padaju, a debela spaja sredine.\or
+  Povjerenje u medije u cijeloj populaciji, prema glavnom izvoru vijesti. Os je zajednička sredina, a diskovi su sredine skupina.\or
+  Prosječno povjerenje po godini dobi i pravac najmanjih kvadrata. Os je prosječna dob.\or
+  Dvije skupine i isti prag. Puni diskovi doista pripadaju traženoj skupini, a sustav označi sve desno od osi.\or
+  Os, osnovica i tri prazne kupole. Podaci su vaši.\fi}
+\newcommand{\bkmotivopis}{\setlength{\parskip}{0pt}\noindent
+  \vtop{\hsize=58mm\hrule height .25pt\vskip 1.6pt{\sffamily\fontsize{7.9pt}{10.3pt}\selectfont\raggedright\noindent\vrule width 0pt height 7.6pt\relax\bkopistekst\par}}%
+  \hfill\hbox{\csname bkbr\bkchapterid\endcsname}}
+
+% ---- predviđanje prije čitanja (pitanja su iz mrežne knjige) ---------
+\newcommand{\bkpitanje}[1]{\ifcase#1\or
+  Može li se zaključak o uspješnijoj skupini promijeniti kad prikažete podskupine?\or
+  Hoće li smjer veze ostati jednak kad uzmete u obzir treću varijablu?\or
+  Hoće li veći uzorak ukloniti pristranost procjene?\or
+  Hoće li krajnje opažanje više pomaknuti sredinu ili medijan?\or
+  Hoće li histogram pokazati istu informaciju o povezanosti kao raspršeni dijagram?\or
+  Koji oblak ima najjaču linearnu povezanost, neovisno o njezinu predznaku?\or
+  Kako će se raspršenost stopa promijeniti ako povećate broj pokušaja u svakom nizu?\or
+  Kako će se raspodjela sredina promijeniti kad povećate veličinu uzorka?\or
+  Hoće li viša razina pouzdanosti dati uže ili šire intervale?\or
+  Kako će stroži prag odluke promijeniti odbacivanja uz nultu hipotezu i uz stvarni učinak?\or
+  Može li veći uzorak povećati snagu bez promjene stvarnog učinka?\or
+  Što se događa s izgledima za barem jedan mali p kada povećate broj analitičkih putova?\or
+  Hoće li veća tablica pri istom relativnom obrascu nužno značiti i jaču povezanost?\or
+  Hoće li uparivanje promijeniti preciznost procjene iste razlike?\or
+  Kako veća raspršenost unutar skupina mijenja uvjerljivost razlika među njihovim sredinama?\or
+  Možete li pomicanjem pravca smanjiti ukupnu pogrešku predviđanja?\or
+  Hoće li jednak klasifikacijski prag dati jednake rezultate u skupinama s različitim temeljnim stopama?\or
+  Koje pitanje želite istražiti i koji bi podatak mogao promijeniti vaš odgovor?\fi}
+\newcounter{bkide}
+\newcommand{\bkdvoznam}[1]{\ifnum#1<10 0\fi\the#1}
+\newcommand{\bkpripremaslog}{%
+  \setcounter{bkide}{\numexpr\value{bkpogl}+1\relax}%
+  \ifnum\value{bkide}<19
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]
+    \begin{scope}[shift={(\ifodd\value{page}23\else 41\fi,3)}]
+      \node[anchor=south west, inner sep=0pt] at (0,211) {\eyebrow{PRIJE ČITANJA\hspace{9pt}\ifnum\value{bkide}<10 0\fi\arabic{bkide}}};
+      \node[anchor=south west, inner sep=0pt] at (0,207) {\bkravnalo[112mm]{9mm}};
+      \node[anchor=north west, inner sep=0pt, text width=108mm, align=left] at (0,200) {\bkpodkurziv\fontsize{17}{22.5}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000\bkpitanje{\value{bkide}}\par};
+      \draw[black, line width=.8pt] (56,98) -- (56,158);
+      \fill[black] (0,97.15) rectangle (112,98);
+      \foreach \x in {0,8,...,112} \draw[black, line width=.4pt] (\x,97.15) -- (\x,95.6);
+      \node[anchor=north west, inner sep=0pt] at (0,92) {\sffamily\fontsize{8.6pt}{11pt}\selectfont Skicirajte što očekujete.};
+      \node[anchor=north west, inner sep=0pt] at (0,70) {\sffamily\fontsize{8.6pt}{11pt}\selectfont Što ste nakon čitanja promijenili?};
+      \foreach \y in {56,47,38,29} \draw[black, line width=.25pt] (0,\y) -- (112,\y);
+    \end{scope}
+  \end{tikzpicture}\fi}
